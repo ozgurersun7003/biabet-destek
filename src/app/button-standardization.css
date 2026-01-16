@@ -1,0 +1,489 @@
+/* ============================================
+   BUTTON STANDARDIZATION
+   Tüm butonları ana sayfadaki stile göre standardize et
+   ============================================ */
+
+/* Base Button Styles - Ana sayfadaki buton stili */
+.btn-primary,
+.btn-primary-clean,
+.nav-link-btn,
+.form-submit,
+.search-btn,
+button[type="submit"],
+a.btn-primary,
+a.btn-primary-clean {
+    padding: clamp(10px, 1.5vw, 12px) clamp(20px, 3vw, 28px);
+    border-radius: clamp(18px, 2.5vw, 22px);
+    font-weight: 700;
+    font-size: clamp(13px, 1.5vw, 14px);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    
+    /* Ana sayfa buton stili */
+    background: #FFD700;
+    background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+    color: #0A4D52;
+    box-shadow: 
+        0 4px 12px rgba(255, 215, 0, 0.4),
+        0 2px 4px rgba(255, 193, 7, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Shimmer Effect - Ana sayfadaki gibi */
+.btn-primary::before,
+.btn-primary-clean::before,
+.nav-link-btn::before,
+.form-submit::before,
+.search-btn::before,
+button[type="submit"]::before,
+a.btn-primary::before,
+a.btn-primary-clean::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before,
+.btn-primary-clean:hover::before,
+.nav-link-btn:hover::before,
+.form-submit:hover::before,
+.search-btn:hover::before,
+button[type="submit"]:hover::before,
+a.btn-primary:hover::before,
+a.btn-primary-clean:hover::before {
+    left: 100%;
+}
+
+/* Hover States - Ana sayfadaki gibi */
+.btn-primary:hover,
+.btn-primary-clean:hover,
+.nav-link-btn:hover,
+.form-submit:hover,
+.search-btn:hover,
+button[type="submit"]:hover,
+a.btn-primary:hover,
+a.btn-primary-clean:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 8px 24px rgba(255, 215, 0, 0.5),
+        0 4px 8px rgba(255, 193, 7, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #FFC107 0%, #FFD700 100%);
+    color: #0A4D52;
+}
+
+/* Active States */
+.btn-primary:active,
+.btn-primary-clean:active,
+.nav-link-btn:active,
+.form-submit:active,
+.search-btn:active,
+button[type="submit"]:active,
+a.btn-primary:active,
+a.btn-primary-clean:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 
+        0 2px 8px rgba(255, 215, 0, 0.3),
+        inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Secondary Button Styles - Ana sayfadaki gibi */
+.btn-secondary,
+a.btn-secondary {
+    padding: clamp(10px, 1.5vw, 12px) clamp(20px, 3vw, 28px);
+    border-radius: clamp(18px, 2.5vw, 22px);
+    font-weight: 600;
+    font-size: clamp(13px, 1.5vw, 14px);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    
+    /* Ana sayfa secondary buton stili */
+    background: rgba(26, 95, 122, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-primary, #F1F5F9);
+    border: 2px solid rgba(253, 184, 19, 0.3);
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* btn-secondary-clean - Orijinal temiz tasarım (Navbar için) */
+.btn-secondary-clean,
+a.btn-secondary-clean {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: white;
+    color: var(--text);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+
+.btn-secondary-clean:hover,
+a.btn-secondary-clean:hover {
+    border-color: var(--primary);
+    background: rgba(253, 184, 19, 0.05);
+    color: var(--text);
+    transform: translateY(-1px);
+}
+
+[data-theme="dark"] .btn-secondary-clean,
+[data-theme="dark"] a.btn-secondary-clean {
+    background: rgba(26, 95, 122, 0.3);
+    border-color: rgba(253, 184, 19, 0.3);
+    color: var(--text);
+}
+
+[data-theme="dark"] .btn-secondary-clean:hover,
+[data-theme="dark"] a.btn-secondary-clean:hover {
+    background: rgba(26, 95, 122, 0.5);
+    border-color: var(--primary);
+}
+
+.btn-secondary:hover,
+a.btn-secondary:hover {
+    background: rgba(26, 95, 122, 0.95);
+    border-color: rgba(253, 184, 19, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 4px 16px rgba(253, 184, 19, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    color: var(--yellow-primary, #FDB813);
+}
+
+/* Dark Theme Buttons */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .btn-primary-clean,
+[data-theme="dark"] .nav-link-btn,
+[data-theme="dark"] .form-submit,
+[data-theme="dark"] .search-btn,
+[data-theme="dark"] button[type="submit"],
+[data-theme="dark"] a.btn-primary,
+[data-theme="dark"] a.btn-primary-clean {
+    background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%) !important;
+    color: #0A4D52 !important;
+    box-shadow: 
+        0 4px 12px rgba(255, 215, 0, 0.5),
+        0 2px 4px rgba(255, 193, 7, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+[data-theme="dark"] .btn-primary:hover,
+[data-theme="dark"] .btn-primary-clean:hover,
+[data-theme="dark"] .nav-link-btn:hover,
+[data-theme="dark"] .form-submit:hover,
+[data-theme="dark"] .search-btn:hover,
+[data-theme="dark"] button[type="submit"]:hover,
+[data-theme="dark"] a.btn-primary:hover,
+[data-theme="dark"] a.btn-primary-clean:hover {
+    background: linear-gradient(135deg, #FFC107 0%, #FFD700 100%) !important;
+    color: #0A4D52 !important;
+    box-shadow: 
+        0 8px 24px rgba(255, 215, 0, 0.6),
+        0 4px 8px rgba(255, 193, 7, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] a.btn-secondary {
+    background: rgba(26, 95, 122, 0.8) !important;
+    color: var(--md-sys-color-on-surface, #E0E0E0) !important;
+    border: 2px solid rgba(253, 184, 19, 0.3) !important;
+}
+
+[data-theme="dark"] .btn-secondary:hover,
+[data-theme="dark"] a.btn-secondary:hover {
+    background: rgba(26, 95, 122, 0.95) !important;
+    border-color: rgba(253, 184, 19, 0.5) !important;
+    color: var(--yellow-primary, #FDB813) !important;
+}
+
+/* Special Cases - Detail Page CTA */
+.detail-cta .btn-primary,
+.detail-cta .btn-primary-clean {
+    min-width: 200px;
+    font-size: 16px;
+    padding: 16px 40px;
+}
+
+/* Special Cases - Contact Card */
+.contact-card .btn-primary,
+.contact-card .btn-primary-clean {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Calculator Button */
+.calculator-button,
+button.calculator-button {
+    /* Ana sayfa buton stili ile aynı */
+    padding: clamp(10px, 1.5vw, 12px) clamp(20px, 3vw, 28px);
+    border-radius: clamp(18px, 2.5vw, 22px);
+    font-weight: 700;
+    font-size: clamp(13px, 1.5vw, 14px);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    
+    background: #FFD700;
+    background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+    color: #0A4D52;
+    box-shadow: 
+        0 4px 12px rgba(255, 215, 0, 0.4),
+        0 2px 4px rgba(255, 193, 7, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.calculator-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.calculator-button:hover::before {
+    left: 100%;
+}
+
+.calculator-button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 8px 24px rgba(255, 215, 0, 0.5),
+        0 4px 8px rgba(255, 193, 7, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #FFC107 0%, #FFD700 100%);
+    color: #0A4D52;
+}
+
+.calculator-button:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 
+        0 2px 8px rgba(255, 215, 0, 0.3),
+        inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .calculator-button {
+    background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%) !important;
+    color: #0A4D52 !important;
+    box-shadow: 
+        0 4px 12px rgba(255, 215, 0, 0.5),
+        0 2px 4px rgba(255, 193, 7, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+[data-theme="dark"] .calculator-button:hover {
+    background: linear-gradient(135deg, #FFC107 0%, #FFD700 100%) !important;
+    color: #0A4D52 !important;
+    box-shadow: 
+        0 8px 24px rgba(255, 215, 0, 0.6),
+        0 4px 8px rgba(255, 193, 7, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Install Button */
+.install-btn,
+button.install-btn {
+    /* Ana sayfa buton stili ile aynı */
+    padding: clamp(10px, 1.5vw, 12px) clamp(20px, 3vw, 28px);
+    border-radius: clamp(18px, 2.5vw, 22px);
+    font-weight: 700;
+    font-size: clamp(13px, 1.5vw, 14px);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    
+    background: #FFD700;
+    background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+    color: #0A4D52;
+    box-shadow: 
+        0 4px 12px rgba(255, 215, 0, 0.4),
+        0 2px 4px rgba(255, 193, 7, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.install-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.install-btn:hover::before {
+    left: 100%;
+}
+
+.install-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 8px 24px rgba(255, 215, 0, 0.5),
+        0 4px 8px rgba(255, 193, 7, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #FFC107 0%, #FFD700 100%);
+    color: #0A4D52;
+}
+
+.install-btn:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 
+        0 2px 8px rgba(255, 215, 0, 0.3),
+        inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Article Feedback Buttons */
+.article-feedback-btn {
+    /* Secondary button stili */
+    padding: clamp(10px, 1.5vw, 12px) clamp(20px, 3vw, 28px);
+    border-radius: clamp(18px, 2.5vw, 22px);
+    font-weight: 600;
+    font-size: clamp(13px, 1.5vw, 14px);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    
+    background: rgba(26, 95, 122, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-primary, #F1F5F9);
+    border: 2px solid rgba(253, 184, 19, 0.3);
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.article-feedback-btn:hover {
+    background: rgba(26, 95, 122, 0.95);
+    border-color: rgba(253, 184, 19, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 4px 16px rgba(253, 184, 19, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    color: var(--yellow-primary, #FDB813);
+}
+
+.article-feedback-btn.active {
+    /* Primary button stili */
+    background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+    border: none;
+    color: #0A4D52;
+    box-shadow: 
+        0 4px 12px rgba(255, 215, 0, 0.4),
+        0 2px 4px rgba(255, 193, 7, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.article-feedback-btn.active:hover {
+    background: linear-gradient(135deg, #FFC107 0%, #FFD700 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 8px 24px rgba(255, 215, 0, 0.5),
+        0 4px 8px rgba(255, 193, 7, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .btn-primary,
+    .btn-primary-clean,
+    .btn-secondary,
+    .btn-secondary-clean,
+    .nav-link-btn,
+    .form-submit,
+    .search-btn,
+    .calculator-button,
+    .install-btn,
+    button[type="submit"],
+    a.btn-primary,
+    a.btn-primary-clean,
+    a.btn-secondary,
+    a.btn-secondary-clean {
+        padding: 10px 20px;
+        font-size: 14px;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-primary,
+    .btn-primary-clean,
+    .btn-secondary,
+    .btn-secondary-clean,
+    .nav-link-btn,
+    .form-submit,
+    .search-btn,
+    .calculator-button,
+    .install-btn,
+    button[type="submit"],
+    a.btn-primary,
+    a.btn-primary-clean,
+    a.btn-secondary,
+    a.btn-secondary-clean {
+        padding: 8px 16px;
+        font-size: 13px;
+        border-radius: 18px;
+    }
+}
